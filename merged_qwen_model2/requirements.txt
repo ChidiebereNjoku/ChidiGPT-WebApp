@@ -1,0 +1,12 @@
+torch
+transformers
+accelerate
+sentencepiece
+scipy
+numpy
+requests
+flask
+safetensors
+requests
+gunicorn
+tokenizers
