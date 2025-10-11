@@ -1,22 +1,25 @@
-# streamlit_app.py
 import streamlit as st
 import requests
 import os
 
 st.set_page_config(page_title="ChidiGPT", page_icon="🤖")
-
 st.title("🤖 ChidiGPT")
 st.write("Ask anything below...")
 
-# Backend URL: default to localhost; override with env var for Modal public URL
-BACKEND_URL = os.environ.get("BACKEND_URL", "http://localhost:5000/chat")
+# Backend URL
+BACKEND_URL = os.environ.get("BACKEND_URL", "https://chidexnj--chidigpt-qwen-backend-serve.modal.run")
 
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 
+# Display full chat history
+for chat in st.session_state.chat_history:
+    st.chat_message("user").markdown(chat["user"])
+    st.chat_message("assistant").markdown(chat["assistant"])
+
 def send_to_backend(question: str) -> str:
     try:
-        resp = requests.post(BACKEND_URL, json={"question": question}, timeout=1280)
+        resp = requests.post(BACKEND_URL, json={"question": question}, timeout=120)
         resp.raise_for_status()
         data = resp.json()
         return data.get("response", "[no response]")
